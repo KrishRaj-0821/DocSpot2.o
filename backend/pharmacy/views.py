@@ -21,7 +21,13 @@ class PharmacyProfileViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
 
 class MedicineOrderViewSet(viewsets.ModelViewSet):
-    queryset = MedicineOrder.objects.all()
+    # Optimize query by selecting/prefetching related fields required by MedicineOrderSerializer and nested items
+    queryset = MedicineOrder.objects.select_related(
+        'user', 'pharmacy', 'pharmacy__user'
+    ).prefetch_related(
+        'items', 'items__medicine', 'items__medicine__category',
+        'items__medicine__pharmacy', 'items__medicine__pharmacy__user'
+    ).all()
     serializer_class = MedicineOrderSerializer
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [DjangoFilterBackend]
