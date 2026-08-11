@@ -4,3 +4,6 @@
 ## 2024-05-18 - Bulk create objects
 **Learning:** Creating multiple objects in a loop using `.create()` executes an N+1 query problem which severely degrades performance.
 **Action:** Always prefer `Model.objects.bulk_create()` with a list comprehension for bulk inserting objects in Django.
+## 2024-05-24 - [Unnecessary .all() after prefetch_related]
+**Learning:** Adding `.all()` after `.prefetch_related(...)` in a Django QuerySet is redundant because `prefetch_related` already returns a QuerySet.
+**Action:** When using `prefetch_related`, remove the redundant `.all()` method at the end of the chain.
