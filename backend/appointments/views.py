@@ -13,7 +13,7 @@ from appointments.serializers import (
 class AppointmentViewSet(viewsets.ModelViewSet):
     queryset = Appointment.objects.select_related(
         'patient', 'doctor__user', 'doctor__specialization', 'hospital'
-    ).prefetch_related('prescription').all()
+    ).prefetch_related('prescription', 'doctor__reviews', 'doctor__reviews__patient', 'hospital__hospital_departments__department', 'hospital__facilities').all()  # Bolt: Fixed N+1 query issue for nested DRF serializers
     serializer_class = AppointmentSerializer
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [DjangoFilterBackend]
