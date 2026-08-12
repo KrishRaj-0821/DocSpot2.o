@@ -4,3 +4,6 @@
 ## 2024-05-18 - Bulk create objects
 **Learning:** Creating multiple objects in a loop using `.create()` executes an N+1 query problem which severely degrades performance.
 **Action:** Always prefer `Model.objects.bulk_create()` with a list comprehension for bulk inserting objects in Django.
+## 2024-08-12 - N+1 Queries in DRF Nested Serializers
+**Learning:** When using DRF ModelViewSets with serializers that include nested serializers (like `AppointmentSerializer` which includes `DoctorProfileSerializer` which includes `ReviewSerializer` which includes `UserSerializer`), leaving the underlying query untouched causes massive N+1 queries. Django REST framework does not auto-optimize these lookups.
+**Action:** Always explicitly use `select_related` for ForeignKeys/OneToOnes and `prefetch_related` for reverse/ManyToMany relations in the viewset's `queryset` when the serializer returns related data.
