@@ -4,7 +4,11 @@ from hospitals.models import HospitalProfile, Department, Bed
 from hospitals.serializers import HospitalProfileSerializer, DepartmentSerializer, BedSerializer
 
 class HospitalProfileViewSet(viewsets.ModelViewSet):
-    queryset = HospitalProfile.objects.all()
+    # Optimize query by prefetching related fields required by HospitalProfileSerializer
+    # Prevents N+1 queries from nested FacilitySerializer and department SerializerMethodField
+    queryset = HospitalProfile.objects.prefetch_related(
+        'facilities', 'hospital_departments__department'
+    ).all()
     serializer_class = HospitalProfileSerializer
     permission_classes = [permissions.AllowAny]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
