@@ -8,6 +8,12 @@
 
 ---
 
+## 📺 Product Demo & Walkthrough
+
+[![DocSpot Demo Video](https://img.youtube.com/vi/8h1jSSlP03U?si=lw-aknb0WqFD75hc/maxresdefault.jpg)](https://youtu.be/8h1jSSlP03U?si=lw-aknb0WqFD75hc)
+
+> 📹 **[Click here to watch the full walkthrough on YouTube](https://youtu.be/8h1jSSlP03U?si=lw-aknb0WqFD75hc)**
+
 ## ✨ Core Platform Highlights
 
 ### 1. 🔍 Practitioner & Hospital Directory
